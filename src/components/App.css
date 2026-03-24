@@ -1,0 +1,298 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
+    sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.app-container {
+  max-width: 800px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.app-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.app-header h1 {
+  font-size: 2.5em;
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.app-content {
+  padding: 30px 20px;
+}
+
+/* Form Styles */
+.note-form {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.note-form input,
+.note-form textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 2px solid #e9ecef;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 1em;
+  transition: border-color 0.3s ease;
+}
+
+.note-form input:focus,
+.note-form textarea:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.note-form textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.note-form button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  width: 100%;
+}
+
+.note-form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.note-form button:active {
+  transform: translateY(0);
+}
+
+/* Divider */
+.divider {
+  height: 1px;
+  background: #e9ecef;
+  margin: 30px 0;
+}
+
+/* NoteList Styles */
+.note-list {
+  margin: 20px 0;
+}
+
+.note-list-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.note-list-header button {
+  background: #667eea;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1em;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.note-list-header button:hover {
+  background: #764ba2;
+  transform: translateY(-2px);
+}
+
+.notes-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* NoteItem Styles */
+.note-item {
+  background: #f8f9fa;
+  border-left: 4px solid #667eea;
+  padding: 15px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.note-item:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transform: translateX(4px);
+}
+
+.note-item.editing {
+  background: #fff3cd;
+  border-left-color: #ffc107;
+}
+
+.note-item h3 {
+  color: #333;
+  margin-bottom: 8px;
+  margin-top: 0;
+  font-size: 1.3em;
+}
+
+.note-item p {
+  color: #666;
+  line-height: 1.6;
+  margin: 0 0 15px 0;
+  word-wrap: break-word;
+}
+
+.note-item input,
+.note-item textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border: 2px solid #ddd;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 1em;
+}
+
+.note-item input:focus,
+.note-item textarea:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.note-item textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.note-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.note-buttons button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9em;
+  font-weight: 600;
+  transition: all 0.2s;
+  flex: 1;
+  min-width: 100px;
+}
+
+.btn-edit {
+  background: #17a2b8;
+  color: white;
+}
+
+.btn-edit:hover {
+  background: #138496;
+  transform: translateY(-2px);
+}
+
+.btn-archive {
+  background: #28a745;
+  color: white;
+}
+
+.btn-archive:hover {
+  background: #218838;
+  transform: translateY(-2px);
+}
+
+.btn-unarchive {
+  background: #20c997;
+  color: white;
+}
+
+.btn-unarchive:hover {
+  background: #1aa179;
+  transform: translateY(-2px);
+}
+
+.btn-delete {
+  background: #dc3545;
+  color: white;
+}
+
+.btn-delete:hover {
+  background: #c82333;
+  transform: translateY(-2px);
+}
+
+.btn-save {
+  background: #28a745;
+  color: white;
+  flex: 2;
+}
+
+.btn-save:hover {
+  background: #218838;
+  transform: translateY(-2px);
+}
+
+.btn-cancel {
+  background: #6c757d;
+  color: white;
+}
+
+.btn-cancel:hover {
+  background: #5a6268;
+  transform: translateY(-2px);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 30px;
+  color: #999;
+}
+
+.empty-state p {
+  font-size: 1.1em;
+}
+
+@media (max-width: 600px) {
+  .app-header h1 {
+    font-size: 1.8em;
+  }
+
+  .app-content {
+    padding: 20px 15px;
+  }
+
+  .note-buttons {
+    flex-direction: column;
+  }
+
+  .note-buttons button {
+    width: 100%;
+  }
+}
