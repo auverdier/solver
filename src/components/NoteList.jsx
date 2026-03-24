@@ -22,10 +22,7 @@ function NoteList({
     <div className="note-list">
       <div className="note-list-header">
         <button
-          onClick={async () => {
-            if (!show) await fetchNotes();
-            toggleShow(!show);
-          }}
+          onClick={() => toggleShow(!show)}
         >
           {show ? "▼" : "▶"} {title} ({notes.length})
         </button>

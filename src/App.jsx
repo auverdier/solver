@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   getActiveNotes,
   getArchivedNotes,
@@ -23,6 +23,7 @@ function App() {
   const [editTitle, setEditTitle] = useState("");
   const [editContent, setEditContent] = useState("");
 
+
   const fetchActiveNotes = async () => {
     const res = await getActiveNotes();
     setActiveNotes(res.data);
@@ -33,28 +34,35 @@ function App() {
     setArchivedNotes(res.data);
   };
 
+  useEffect(() => {
+    fetchActiveNotes();
+    fetchArchivedNotes();
+  }, []);
+
   const handleCreate = async (noteData) => {
     await createNote(noteData);
-    if (showActive) fetchActiveNotes();
+
+    await fetchActiveNotes();
+    await fetchArchivedNotes();
   };
 
   const handleArchive = async (id) => {
     await archiveNote(id);
-    if (showActive) fetchActiveNotes();
-    if (showArchived) fetchArchivedNotes();
+    await fetchActiveNotes();
+    await fetchArchivedNotes();
   };
 
   const handleUnarchive = async (id) => {
     await unarchiveNote(id);
-    if (showActive) fetchActiveNotes();
-    if (showArchived) fetchArchivedNotes();
+    await fetchActiveNotes();
+    await fetchArchivedNotes();
   };
 
   const handleDelete = async (id) => {
     if (window.confirm("¿Estás seguro de que quieres eliminar esta nota?")) {
       await deleteNote(id);
-      if (showActive) fetchActiveNotes();
-      if (showArchived) fetchArchivedNotes();
+      await fetchActiveNotes();
+      await fetchArchivedNotes();
     }
   };
 
@@ -71,7 +79,9 @@ function App() {
   };
 
   const handleUpdate = async (id) => {
-    const note = [...activeNotes, ...archivedNotes].find((n) => n.id === id);
+    const note = [...activeNotes, ...archivedNotes].find(
+      (n) => n.id === id
+    );
 
     await updateNote(id, {
       title: editTitle,
@@ -83,8 +93,8 @@ function App() {
     setEditTitle("");
     setEditContent("");
 
-    if (showActive) fetchActiveNotes();
-    if (showArchived) fetchArchivedNotes();
+    await fetchActiveNotes();
+    await fetchArchivedNotes();
   };
 
   return (
